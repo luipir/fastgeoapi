@@ -1,0 +1,133 @@
+/* The brand, sampled rather than invented.
+ *
+ * The colours come from the logo's own artwork: the green is the map pin
+ * in the padlock, the black is the sketch's ink. The previous gold
+ * appeared nowhere in the mark, which is why nothing on the page looked
+ * like it belonged to anything.
+ *
+ * `primary = "custom"` in zensical.toml means the theme defines nothing
+ * for these — this file is the whole definition.
+ */
+:root {
+  --md-primary-fg-color: #479247;
+  --md-primary-fg-color--light: #5aa85a;
+  --md-primary-fg-color--dark: #357035;
+
+  /* What sits *on* the primary colour: the header's text and icons.
+     White on this green is 3.6:1, under the 4.5:1 that makes text
+     readable; near-white at full weight clears it, and the dark variant
+     is used for hover states. */
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+
+/* The header logo is the horizontal lockup, wordmark included, so the
+   site name beside it is hidden — otherwise "fastgeoapi" appears twice
+   in the same bar, once drawn and once typeset.
+
+   Only the first topic goes: the second is the page title that slides in
+   when you scroll, and that one is still wanted. */
+.md-header__topic:first-child {
+  display: none;
+}
+
+.md-header__button.md-logo img {
+  height: 2rem;
+  width: auto;
+}
+
+.md-header__button.md-logo {
+  padding: 0.3rem 0.6rem;
+}
+
+/* Colour where the light header leaves room for it.
+ *
+ * The header stays light because the mark needs a light ground — but a
+ * page with no colour at all was the complaint that started this. So the
+ * identity shows in the two places the eye actually tracks: the tab you
+ * are in, and the links you can follow. */
+.md-tabs {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--md-primary-fg-color) 25%, transparent);
+}
+
+.md-tabs__link--active,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--md-primary-fg-color);
+  font-weight: 600;
+}
+
+/* The accent, which is what marks the page you are on.
+ *
+ * The theme paints `.md-nav__link--active` with the accent colour and a
+ * tenth of it as background, and the palette's `red` made that a strong
+ * pink — a third colour, next to the green of the tabs and the blue of
+ * the artwork, saying nothing the other two did not.
+ *
+ * So the accent becomes the mark's blue. The gear is drawn at 234°,
+ * which lightened reads as indigo rather than as the azure it should;
+ * on the dark scheme the same gear is 198°. This sits between the two,
+ * at 206° — recognisably the mark's, and unmistakably blue. 4.9:1 on
+ * white, above the 4.5 that makes text readable, and the dark scheme
+ * takes the artwork's own lighter blue at 9.9:1.
+ *
+ * Setting it here rather than overriding `.md-nav__link--active` means
+ * hover and focus follow too, instead of drifting apart from selection. */
+:root {
+  --md-accent-fg-color: #1e75b8;
+  --md-accent-fg-color--transparent: #1e75b81a;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: #7acbee;
+  --md-accent-fg-color--transparent: #7acbee1a;
+}
+/* Hovering a page in the left menu, in the mark's green.
+ *
+ * The theme washes it grey — `--md-default-fg-color` on
+ * `--md-default-fg-color--lightest`, which is to say the text does not
+ * change at all and a faint grey slides in behind it. That reads as the
+ * menu acknowledging the pointer rather than as the site answering.
+ *
+ * Green here and blue for the page you are on splits the two states by
+ * colour instead of by shade: one is where the pointer is, the other is
+ * where you are.
+ *
+ * Not the mark's `#479247`, which is 3.8:1 on white and under the 4.5
+ * that makes text readable. Same hue, 120°, taken down to 30% lightness
+ * for 6.7:1. The dark scheme uses the lighter green the brand already
+ * carries there, 7.2:1 on its background.
+ *
+ * The selectors mirror the theme's, `:not(--active)` included, so that
+ * selection keeps the accent and hover never fights it. */
+:root {
+  --fga-hover: #326732;
+}
+
+[data-md-color-scheme="slate"] {
+  --fga-hover: #7ab51d;
+}
+
+.md-nav--primary .md-nav__link[for]:focus:not(.md-nav__link--active),
+.md-nav--primary .md-nav__link[for]:hover:not(.md-nav__link--active),
+.md-nav--primary .md-nav__link[href]:focus:not(.md-nav__link--active),
+.md-nav--primary .md-nav__link[href]:hover:not(.md-nav__link--active) {
+  color: var(--fga-hover);
+  background-color: color-mix(in srgb, var(--fga-hover) 8%, transparent);
+}
+
+/* The dark mark.
+ *
+ * The artwork names its colours as custom properties, so this could be a
+ * variable swap — but the theme embeds the logo with `<img src>`, and an
+ * SVG loaded that way never sees them. Writing it into the page instead
+ * would work and would put 290 KB of traced hatching in every page, so
+ * the values are baked at build time by `scripts/theme_logo.py` and the
+ * file is picked here. */
+[data-md-color-scheme="slate"] .md-header__button.md-logo img {
+  content: url("../images/lockup-horizontal-dark.svg");
+}
+
+[data-md-color-scheme="slate"] .md-typeset img[src$="lockup-stacked.svg"] {
+  content: url("../images/lockup-stacked-dark.svg");
+}
